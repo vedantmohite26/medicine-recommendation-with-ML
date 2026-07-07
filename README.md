@@ -3,42 +3,6 @@
 MedRec AI is an intelligent medical recommendation platform that maps patient symptoms and disease keywords to highly accurate, well-known, and clinically appropriate medicine recommendations. It leverages machine learning (Random Forest), an extensive custom medical database (MongoDB), and Large Language Models (Groq AI) for real-time auto-enrichment of medical data.
 
 ---
-
-## 📁 Repository Structure (What goes on GitHub)
-
-When pushing this project to GitHub, the following structure will be committed:
-
-### Included in GitHub (Committed)
-- **`backend/`**
-  - `app.py` — The core Flask backend, routing, AI enrichment logic, and Waitress WSGI server.
-  - `db.py` — MongoDB connection utility.
-  - `medicine_engine.py` — Recommendation algorithm and fuzzy matching logic.
-  - `data_loader.py` — Utility for loading data into the ML model.
-  - `train_disease_model.py` — Script to train the Random Forest disease predictor.
-  - `disease_model.pkl` — The pre-trained ML model artifact (~21MB).
-  - `requirements.txt` — Python dependencies for the production environment.
-- **`frontend/`**
-  - `index.html`, `checker.html`, `compare.html`, etc. — HTML views.
-  - `js/` — Frontend logic (e.g., `app.js` for rendering, `api.js` for backend communication).
-  - `css/` — Styling and UI components (`style.css`).
-  - `auth/` — Authentication related files.
-- **`scripts/`**
-  - Various python utilities (`clean_dataset.py`, `enrich_dataset_llm.py`, `sync_to_mongodb.py`) used to build and maintain the database.
-- **`data/`**
-  - `pristine_medicines_database.csv` — The base CSV dataset (Seed data).
-- **`main.py`** — Root entry point that shifts context to the `backend/` directory and starts the server.
-- **`.gitignore`** — Instructs Git to ignore sensitive and temporary files.
-- **`README.md`** — This documentation file.
-
-### Excluded from GitHub (Ignored via `.gitignore`)
-> **WARNING:** Never commit these files as they contain sensitive API keys and local environment data.
-- `.env` / `backend/.env` — Contains MongoDB credentials, Groq API keys, and secret keys.
-- `client_secret_*.json` — Google OAuth credential files.
-- `backend/__pycache__/` — Compiled Python bytecodes.
-- `node_modules/` or `venv/` — Package dependency folders.
-
----
-
 ## 🚀 Setup & Installation
 
 Follow these instructions to run the project locally.
