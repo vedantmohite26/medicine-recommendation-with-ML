@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic & Pharmacy Finder — MedRec AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/app/" class="navbar-brand">
+                <span class="logo-icon">💊</span>
+                <span>MedRec AI</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="/app/">Home</a></li>
+                <li><a href="/app/checker.html">Symptom Checker</a></li>
+                <li><a href="/app/locator.html" class="active">Clinic Finder</a></li>
+                <li><a href="/app/compare.html">Compare</a></li>
+                <li><a href="/app/interactions.html">Interactions</a></li>
+                <li><a href="/app/history.html">History</a></li>
+
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="features-header" style="margin-top: 40px; text-align: left;">
+            <h2>🏥 Clinic & Pharmacy Finder</h2>
+            <p>Allow location access to find pharmacies, hospitals, and clinics near you instantly.</p>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="locator-controls">
+            <button id="btn-locate" class="btn btn-primary btn-lg">📍 Find Nearest</button>
+
+            <!-- Filter Toggles -->
+            <div class="filter-toggles">
+                <button class="filter-btn active" data-type="pharmacy">
+                    <span class="filter-dot pharmacy-dot"></span> Pharmacies
+                </button>
+                <button class="filter-btn active" data-type="hospital">
+                    <span class="filter-dot hospital-dot"></span> Hospitals
+                </button>
+                <button class="filter-btn active" data-type="clinic">
+                    <span class="filter-dot clinic-dot"></span> Clinics
+                </button>
+            </div>
+        </div>
+
+        <div id="map-status" class="map-status-bar"></div>
+
+        <!-- Color Legend -->
+        <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Pharmacy</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Hospital</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span> Clinic</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#1ed760;"></span> You</span>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map" style="height: 550px; width: 100%; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-hover); box-shadow: var(--shadow-md);"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/locator.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

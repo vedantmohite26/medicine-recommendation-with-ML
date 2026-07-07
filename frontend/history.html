@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search History — MedRec AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+    <style>
+        .history-list {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .history-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e1e8ed;
+        }
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .history-type {
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(30, 215, 96, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .history-time {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .history-details p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/app/" class="navbar-brand">
+                <span class="logo-icon">💊</span>
+                <span>MedRec AI</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="/app/">Home</a></li>
+                <li><a href="/app/checker.html">Symptom Checker</a></li>
+                <li><a href="/app/locator.html">Clinic Finder</a></li>
+                <li><a href="/app/compare.html">Compare</a></li>
+                <li><a href="/app/interactions.html">Interactions</a></li>
+                <li><a href="/app/history.html" class="active">History</a></li>
+
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 40px; max-width: 800px;">
+        <div class="features-header" style="text-align: left;">
+            <h2>🕒 Your Search History</h2>
+            <p>Review your past symptom checks and medicine searches.</p>
+        </div>
+
+        <div id="history-loading" style="text-align:center; padding: 40px;">
+            <div class="spinner" style="margin: 0 auto;"></div>
+            <p>Loading your history...</p>
+        </div>
+
+        <div id="history-empty" class="empty-state" style="display:none;">
+            <div class="empty-icon">📂</div>
+            <h3>No history found</h3>
+            <p>You haven't made any searches yet.</p>
+        </div>
+
+        <div id="history-list" class="history-list"></div>
+    </div>
+
+    <script src="js/history.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

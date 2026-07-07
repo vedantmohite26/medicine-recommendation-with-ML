@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered medicine recommendation system. Get medicine suggestions based on your symptoms from a database of 25,000+ medicines.">
+    <title>MedRec AI — Medicine Recommendation System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/app/" class="navbar-brand">
+                <span class="logo-icon">💊</span>
+                <span>MedRec AI</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="/app/" class="active">Home</a></li>
+                <li><a href="/app/checker.html">Symptom Checker</a></li>
+                <li><a href="/app/locator.html">Clinic Finder</a></li>
+                <li><a href="/app/compare.html">Compare</a></li>
+                <li><a href="/app/interactions.html">Interactions</a></li>
+                <li><a href="/app/history.html">History</a></li>
+
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">🧬 Powered by 25,000+ Medicine Database</div>
+            <h1>
+                Smart <span class="highlight">Medicine Recommendations</span><br>
+                Based on Your Symptoms
+            </h1>
+            <p>
+                Enter your symptoms, set your profile, and get AI-powered medicine suggestions
+                with dosage info, side effects, and condition-based warnings — all from a real pharmaceutical database.
+            </p>
+            <div class="hero-actions">
+                <a href="/app/checker.html" class="btn btn-primary btn-lg">
+                    🔍 Start Symptom Check
+                </a>
+                <a href="#features" class="btn btn-secondary btn-lg">
+                    Learn More ↓
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-medicines">25,000+</span>
+                    <span class="stat-label">Medicines</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Symptom Categories</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-classes">490+</span>
+                    <span class="stat-label">Drug Classes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free & Open</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-header">
+                <h2>How It Works</h2>
+                <p>A simple 3-step process to get personalized medicine recommendations</p>
+            </div>
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon teal">🩺</div>
+                    <h3>1. Select Your Symptoms</h3>
+                    <p>Choose from 10 symptom categories like Fever, Headache, Cough, Pain, Nausea, and more. You can also search by disease name.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue">👤</div>
+                    <h3>2. Set Your Profile</h3>
+                    <p>Tell us your age group and any pre-existing conditions. This helps filter out medicines that may not be suitable for you.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon amber">💊</div>
+                    <h3>3. Get Recommendations</h3>
+                    <p>Receive ranked medicine suggestions with dosage info, side effects, brand names, and warnings — all from a real pharmaceutical database.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon rose">⚠️</div>
+                    <h3>Safety Warnings</h3>
+                    <p>Each recommendation includes condition-based warnings. If you have diabetes, liver issues, or other conditions, we flag potential risks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="container">
+        <div class="disclaimer">
+            <span class="disclaimer-icon">⚠️</span>
+            <div>
+                <h4>Medical Disclaimer</h4>
+                <p>This system is for <strong>educational and demonstration purposes only</strong>. It is NOT a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider before taking any medication. Do not disregard professional medical advice based on information from this tool.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>MedRec AI — Medicine Recommendation System &copy; 2026 &middot; For Educational Use Only</p>
+        </div>
+    </footer>
+
+    <!-- Load live stats -->
+    <script>
+        (async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                if (res.ok) {
+                    const data = await res.json();
+                    const medEl = document.getElementById('stat-medicines');
+                    const classEl = document.getElementById('stat-classes');
+                    if (data.total_medicines) {
+                        medEl.textContent = data.total_medicines.toLocaleString();
+                    }
+                    if (data.unique_drug_classes) {
+                        classEl.textContent = data.unique_drug_classes.toLocaleString();
+                    }
+                }
+            } catch (e) {
+                // Stats will show defaults
+            }
+        })();
+    </script>
+</body>
+</html>

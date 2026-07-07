@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check your symptoms and get AI-powered medicine recommendations from 25,000+ medicines.">
+    <title>Symptom Checker — MedRec AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/app/" class="navbar-brand">
+                <span class="logo-icon">💊</span>
+                <span>MedRec AI</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="/app/">Home</a></li>
+                <li><a href="/app/checker.html" class="active">Symptom Checker</a></li>
+                <li><a href="/app/locator.html">Clinic Finder</a></li>
+                <li><a href="/app/compare.html">Compare</a></li>
+                <li><a href="/app/interactions.html">Interactions</a></li>
+                <li><a href="/app/history.html">History</a></li>
+
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="container">
+        <div class="checker-layout">
+            <!-- Sidebar — Input Panel -->
+            <aside class="sidebar-panel">
+                <h2>🩺 Symptom Checker</h2>
+
+                <!-- Symptom Chips -->
+                <p class="section-label">Select Your Symptoms</p>
+                <div class="symptom-chips" id="symptom-chips">
+                    <button class="symptom-chip" data-symptom="Fever">🌡️ Fever</button>
+                    <button class="symptom-chip" data-symptom="Headache">🤕 Headache</button>
+                    <button class="symptom-chip" data-symptom="Cough">😷 Cough</button>
+                    <button class="symptom-chip" data-symptom="Pain">💢 Pain</button>
+                    <button class="symptom-chip" data-symptom="Nausea">🤢 Nausea</button>
+                    <button class="symptom-chip" data-symptom="Fatigue">😴 Fatigue</button>
+                    <button class="symptom-chip" data-symptom="Rash">🔴 Rash</button>
+                    <button class="symptom-chip" data-symptom="Body Pain">🦴 Body Pain</button>
+                    <button class="symptom-chip" data-symptom="Sore Throat">🗣️ Sore Throat</button>
+                    <button class="symptom-chip" data-symptom="Inflammation">🔥 Inflammation</button>
+                </div>
+
+                <!-- Disease Search -->
+                <p class="section-label">Or Search by Disease</p>
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="disease-search" placeholder="e.g. diabetes, arthritis..." autocomplete="off">
+                </div>
+
+                <!-- Patient Name -->
+                <p class="section-label">Patient Name</p>
+                <div class="search-input-wrapper" style="margin-bottom: 15px;">
+                    <span class="search-icon">👤</span>
+                    <input type="text" id="patient-name" placeholder="e.g. Saylee" autocomplete="off">
+                </div>
+
+                <!-- Age Group -->
+                <p class="section-label">Age Group</p>
+                <div class="select-wrapper">
+                    <select id="age-group">
+                        <option value="general">All Ages</option>
+                        <option value="child">Child / Pediatric</option>
+                        <option value="adult" selected>Adult</option>
+                        <option value="elderly">Elderly / Geriatric</option>
+                    </select>
+                </div>
+
+                <!-- Weight and Gender -->
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <div style="flex: 1;">
+                        <p class="section-label">Weight (kg)</p>
+                        <input type="number" id="weight" placeholder="e.g. 70" style="width: 100%; padding: 10px 14px; border: 1px solid #e1e8ed; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;">
+                    </div>
+                    <div style="flex: 1;">
+                        <p class="section-label">Gender</p>
+                        <div class="select-wrapper">
+                            <select id="gender">
+                                <option value="">Any</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Existing Conditions -->
+                <p class="section-label">Pre-existing Conditions</p>
+                <div class="condition-checks" id="condition-checks">
+                    <label class="condition-check">
+                        <input type="checkbox" value="Diabetes"> Diabetes
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Hypertension"> Hypertension
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Asthma"> Asthma
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Cardiovascular"> Heart Disease
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Renal"> Kidney Issues
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Hepatic"> Liver Issues
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Liver"> Liver Disease
+                    </label>
+                    <label class="condition-check">
+                        <input type="checkbox" value="Pregnancy"> Pregnancy
+                    </label>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 8px;">
+                    <button class="btn btn-primary" id="btn-recommend" style="width: 100%;">
+                        🔍 Find Medicines
+                    </button>
+                    <button class="btn btn-secondary btn-sm" id="btn-clear" style="width: 100%;">
+                        Clear All
+                    </button>
+                </div>
+
+                <!-- Disclaimer mini -->
+                <div class="disclaimer" style="margin-top: 20px; padding: 12px; font-size: 0.75rem;">
+                    <span class="disclaimer-icon" style="font-size: 1rem;">⚠️</span>
+                    <div>
+                        <p style="font-size: 0.75rem;">For educational purposes only. Always consult a doctor.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Results Panel -->
+            <main class="results-panel" id="results-panel">
+                <!-- Header -->
+                <div class="results-header" id="results-header" style="display:none; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2 style="margin: 0;">💊 Recommendations</h2>
+                        <span class="results-count" id="results-count"></span>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btn-download-pdf" style="display:none; background-color: var(--accent); color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer;">
+                        📄 Download Health Report (PDF)
+                    </button>
+                </div>
+
+                <!-- Predicted Diseases -->
+                <div id="predicted-diseases-wrapper" style="display:none; margin-bottom: 20px; padding: 15px; background: rgba(30, 215, 96, 0.1); border-radius: 8px; border-left: 4px solid var(--primary);">
+                    <h4 style="margin-bottom: 8px; color: var(--primary);">🤔 Possible Conditions</h4>
+                    <div id="predicted-diseases-list" style="display:flex; flex-wrap: wrap; gap: 8px;"></div>
+                    
+                    <div id="ml-metrics-container" style="margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px; display: none;">
+                        <h5 style="margin-bottom: 8px; font-size: 0.85rem; color: #666;">🤖 Machine Learning Algorithm Performance</h5>
+                        <div style="overflow-x: auto;">
+                            <table class="ml-metrics-table" style="width: 100%; border-collapse: collapse; font-size: 0.8rem; background: white; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                                <thead>
+                                    <tr style="background: var(--bg); color: var(--text); text-align: left;">
+                                        <th style="padding: 8px; border-bottom: 1px solid #eee;">Algorithm</th>
+                                        <th style="padding: 8px; border-bottom: 1px solid #eee;">Accuracy</th>
+                                        <th style="padding: 8px; border-bottom: 1px solid #eee;">Precision</th>
+                                        <th style="padding: 8px; border-bottom: 1px solid #eee;">Recall</th>
+                                        <th style="padding: 8px; border-bottom: 1px solid #eee;">F1-Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ml-metrics-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">🩺</div>
+                    <h3>Select symptoms to get started</h3>
+                    <p>Choose one or more symptoms from the left panel, then click "Find Medicines" to see personalized recommendations.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state" id="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p style="color: var(--text-secondary);">Searching 25,000+ medicines...</p>
+                </div>
+
+                <!-- Results Container -->
+                <div class="medicine-cards" id="medicine-cards"></div>
+
+                <!-- Load More -->
+                <div style="text-align: center; margin-top: 20px; display: none;" id="load-more-wrapper">
+                    <button class="btn btn-secondary" id="btn-load-more">Load More Results</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- html2pdf for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

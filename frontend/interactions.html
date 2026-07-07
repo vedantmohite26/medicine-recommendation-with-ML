@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Lookup — MedRec AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/app/" class="navbar-brand">
+                <span class="logo-icon">💊</span>
+                <span>MedRec AI</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="/app/">Home</a></li>
+                <li><a href="/app/checker.html">Symptom Checker</a></li>
+                <li><a href="/app/locator.html">Clinic Finder</a></li>
+                <li><a href="/app/compare.html">Compare</a></li>
+                <li><a href="/app/interactions.html" class="active">Medicine Lookup</a></li>
+                <li><a href="/app/history.html">History</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container interaction-page">
+        <div class="features-header" style="text-align: left;">
+            <h2>🔍 Medicine Information Lookup</h2>
+            <p>Enter the name of a medicine below to view detailed information, uses, side effects, and more.</p>
+        </div>
+
+        <!-- Medicine Input -->
+        <div style="margin-top:24px;">
+            <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:8px; color:var(--text-secondary);">MEDICINE NAME</label>
+            <input type="text" id="med-input" class="form-control" style="width: 100%; padding: 12px; font-size: 1rem; border: 1px solid var(--border); border-radius: 8px;" placeholder="e.g. Paracetamol, Ibuprofen, Amoxicillin..." />
+        </div>
+
+        <!-- Search Button -->
+        <div style="margin-top:24px; text-align:center;">
+            <button id="btn-search-medicine" class="btn btn-primary btn-lg" style="padding:14px 36px; font-size:1.05rem;">
+                🔍 Search Medicine
+            </button>
+        </div>
+
+        <!-- Results Area -->
+        <div id="medicine-results" style="display:none; margin-top: 32px;">
+            <div class="interaction-result-card" id="medicine-card" style="padding: 24px; border-radius: 12px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                <div id="medicine-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# ---- Environment / Secrets ----
+.env
+*.env
+.env.*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+venv/
+env/
+.venv/
+
+# ---- Node (if any) ----
+node_modules/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+
+# ---- Secrets ----
+client_secret_*.json

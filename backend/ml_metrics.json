@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Random Forest",
+        "accuracy": "51.25%",
+        "precision": "49.93%",
+        "recall": "51.25%",
+        "f1_score": "47.31%"
+    },
+    {
+        "name": "Logistic Regression",
+        "accuracy": "45.02%",
+        "precision": "37.22%",
+        "recall": "45.02%",
+        "f1_score": "38.93%"
+    },
+    {
+        "name": "Gradient Boosting",
+        "accuracy": "49.01%",
+        "precision": "49.67%",
+        "recall": "49.01%",
+        "f1_score": "44.75%"
+    }
+]
